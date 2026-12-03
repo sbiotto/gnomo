@@ -230,7 +230,7 @@
     var paragraphs = (extended && p.extendedText ? p.extendedText : p.text).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("");
     var photoHtml = media(p.photo ? { src: p.photo, alt: p.photoAlt } : { placeholder: p.photoPlaceholder }, { dark: true });
     if (extended) {
-      // The shop page: a portrait with a letter, not the green band of the homepage
+      // Shop page: a portrait with a letter, not the green band of the homepage
       container.innerHTML = '' +
         '<div class="container owner__grid">' +
           '<figure class="owner__portrait"><div class="owner__photo">' + media(p.photo ? { src: p.photo, alt: p.photoAlt } : { placeholder: p.photoPlaceholder }) + "</div>" +
@@ -318,7 +318,7 @@
       '<span class="visually-hidden">Voto medio ' + escapeHtml(text) + " su 5 su " + escapeHtml(r.site) + "</span>";
   }
 
-  /* ---------- Staff (The shop page) -------------------------------------- */
+  /* ---------- Staff (Shop page) -------------------------------------- */
   function staff(container) {
     var list = G.staff || [];
     if (!list.length) { container.hidden = true; return; }

@@ -60,7 +60,7 @@ GNOMO.map = {
    The blog has been removed for now: the version with the blog is in
    archive/2026-12-03-with-blog-and-form/ */
 GNOMO.menu = [
-  { id: "the-shop", label: "Il negozio", href: "the-shop/", description: "Storia, oggetti e staff" },
+  { id: "shop", label: "Il negozio", href: "shop/", description: "Storia, oggetti e staff" },
   { id: "latest-arrivals", label: "Ultimi arrivi", href: "latest-arrivals/", description: "Le novità in negozio" },
   { id: "find-us", label: "Come trovarci", href: "find-us/", description: "Indirizzo, orari e mappa" }
 ];
@@ -75,7 +75,7 @@ GNOMO.reviews = {
 };
 
 /* Who works in the shop.
-   Used in the homepage band and on the The shop page:
+   Used in the homepage band and on the Shop page:
    to change person just edit this block. */
 GNOMO.person = {
   name: "Manuel",
@@ -87,16 +87,16 @@ GNOMO.person = {
   text: [
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla."
   ],
-  // On the The shop page Manuel has his own title and text, different from the homepage
+  // On the Shop page Manuel has his own title and text, different from the homepage
   pageTitle: "Chi è Manuel",
   extendedText: [
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla, vestibulum id ligula porta felis euismod semper.",
     "Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur. Nullam quis risus eget urna mollis ornare vel eu leo."
   ],
-  cta: { label: "Conosciamoci meglio", href: "the-shop/#staff" }
+  cta: { label: "Conosciamoci meglio", href: "shop/#staff" }
 };
 
-/* The staff (The shop page, below Manuel's letter).
+/* The staff (Shop page, below Manuel's letter).
    One card per person: these are PLACEHOLDERS, replace the data in
    square brackets or remove the cards you don't need.
    With an empty list ( [] ) only Manuel remains. */

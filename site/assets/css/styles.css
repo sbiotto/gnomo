@@ -1267,7 +1267,7 @@ body[data-page="latest-arrivals"] .page-header::after { content: none; }
 
 /* ==========================================================================
    SHOWCASE SITE (December 2026)
-   Social banner and contact list on the homepage, The shop page with its
+   Social banner and contact list on the homepage, Shop page with its
    own layout, Find us page on a trail map with the map.
    ========================================================================== */
 
@@ -1432,7 +1432,7 @@ a.contact-list__item:hover .button__arrow { transform: translateX(3px); }
   .contact-list__icon { width: 2.6rem; height: 2.6rem; }
 }
 
-/* --- The shop page ------------------------------------------------------- */
+/* --- Shop page ------------------------------------------------------- */
 .shop-header { padding-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .shop-header__text { max-width: calc(46rem + 2 * var(--gutter)); text-align: center; }
 .shop-header__text .eyebrow { justify-content: center; }
@@ -1771,7 +1771,7 @@ a.contact-list__item:hover .button__arrow { transform: translateX(3px); }
   .find-us__card, .map { margin-inline: calc(-0.5 * var(--gutter)); }
 }
 
-/* 4. Closing of the The shop page: invitation and trail signpost */
+/* 4. Closing of the Shop page: invitation and trail signpost */
 .staff + .farewell { padding-top: 0; }
 .find-us-page .farewell { padding-top: var(--section-space); padding-bottom: 0; }
 .farewell__box {

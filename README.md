@@ -11,7 +11,7 @@ The site's text is in Italian (it is for Italian visitors). All code, file names
 ```
 site/                    the website (the only folder that gets published)
   index.html             homepage
-  the-shop/              "Il negozio" page
+  shop/              "Il negozio" page
   latest-arrivals/       "Ultimi arrivi" page
   find-us/               "Come trovarci" page
   content/site.js        shop details, menu, person, weather, cuckoo settings
@@ -36,7 +36,7 @@ python serve.py
 
 then open **http://localhost:8000** in the browser (`python serve.py 8080` to use another port).
 `serve.py` serves the `site/` folder and tells the browser not to keep old copies of the pages, so after every change you just reload.
-You need a server (not just double-clicking `index.html`) because the menu links point to folders (`the-shop/`, `latest-arrivals/`, `find-us/`).
+You need a server (not just double-clicking `index.html`) because the menu links point to folders (`shop/`, `latest-arrivals/`, `find-us/`).
 
 ## Publishing (GitHub Pages, free)
 
@@ -84,14 +84,14 @@ To bring the blog back, take `articolo/`, `contenuti/diario.js`, `assets/js/diar
 
 | What | File |
 |---|---|
-| Texts, headings and buttons on each page | `site/index.html`, `site/the-shop/index.html`, `site/latest-arrivals/index.html`, `site/find-us/index.html` |
+| Texts, headings and buttons on each page | `site/index.html`, `site/shop/index.html`, `site/latest-arrivals/index.html`, `site/find-us/index.html` |
 | Menu items | `site/content/site.js` → `GNOMO.menu` |
 | Address, hours, closures, contacts (footer, homepage contacts, Find us) | `site/content/site.js` → `GNOMO.shop` |
 | Social profiles (homepage banner and footer) | `site/content/site.js` → `GNOMO.social` |
 | Reviews page (Tripadvisor) | `site/content/site.js` → `GNOMO.reviews` |
 | Map on Find us | `site/content/site.js` → `GNOMO.map` |
 | Person in the shop (photo, name, texts) | `site/content/site.js` → `GNOMO.person` |
-| Other staff members (The shop page) | `site/content/site.js` → `GNOMO.staff` |
+| Other staff members (Shop page) | `site/content/site.js` → `GNOMO.staff` |
 | Demo weather | `site/content/site.js` → `GNOMO.weather` |
 | Cuckoo (on the hour, call rhythm, volume, notes) | `site/content/site.js` → `GNOMO.cuckoo` |
 | Latest arrivals | `site/content/arrivals.js` |
@@ -103,7 +103,7 @@ Header, menu, footer and lightbox are single components shared by every page.
 
 ### The pages
 - **Homepage:** welcome, Manuel's band, latest arrivals (view only), Tripadvisor reviews (average rating with stars, updated by hand in `GNOMO.reviews.rating`, and a «Leggi le recensioni» button), social banner (Facebook and TikTok, with three **fake** video previews made from shop photos and marked as examples), contacts on a postcard with just two buttons, «Chiama il negozio» and «Scrivi un’email» (no form). Address, hours and social links stay in the footer.
-- **The shop** (`the-shop/` folder): a different layout from the homepage, in three parts reachable from the index below the title:
+- **Shop** (`shop/` folder): a different layout from the homepage, in three parts reachable from the index below the title:
   1. **The story:** narrative with photos and a "trail" of stops with white-red waymarks. Years and stops are placeholders, to be filled in with the real story; to add a stop, copy an `<li class="trail__stop">`.
   2. **What you find:** six hanging tags (cuckoo clocks, barometers, tablecloths, knives, wood carvings, beer steins) and the «Guarda gli ultimi arrivi» button.
   3. **The staff:** Manuel with a portrait and text (title and text differ from the homepage: `pageTitle` and `extendedText` in `GNOMO.person`), then the cards of the other people.
@@ -125,7 +125,7 @@ Phone and email become clickable links once they are no longer placeholders.
 Put the photo in `site/assets/img/photos/` (lowercase, hyphens, no spaces, e.g. `manuel.jpg`) and set the path:
 - **Manuel:** in `site/content/site.js` → `person.photo: "assets/img/photos/manuel.jpg"`.
 - **Latest arrivals:** in `site/content/arrivals.js` → `{ src: "assets/img/photos/name.jpg", alt: "Descrizione" }`.
-- **The shop page**, «Cosa trovi» tags: change `src` and `alt` of the `<img>` in `site/the-shop/index.html`.
+- **Shop page**, «Cosa trovi» tags: change `src` and `alt` of the `<img>` in `site/shop/index.html`.
 
 ### Adding a post to Latest arrivals
 In `site/content/arrivals.js` copy a block and paste it at the top of the list:

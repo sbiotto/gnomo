@@ -1,0 +1,98 @@
+/* ==========================================================================
+   El Gnomo — THEME
+   Palette, fonts and spacing all live here: edit this file to change the
+   look of the whole site.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fonts
+   Headings: Grenze, a book face with a hint of gothic (the pointed serifs
+   of Fraktur, but normal, readable letters). The file is included in the
+   site (assets/fonts/, SIL Open Font License in OFL-Grenze.txt).
+   To go back to the previous font just remove "Grenze", from the
+   --font-heading variable below.
+   Body text: Source Sans 3 if it is installed on the computer, otherwise
+   similar fonts already available.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Grenze";
+  src: url("../fonts/Grenze.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* To also include Alegreya and Source Sans 3 in the site: put the .woff2
+   files in assets/fonts/ and uncomment the block below.
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/Alegreya-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Palette ------------------------------------------------------------- */
+  --cream: #F7F3E9;          /* main background */
+  --cream-dark: #EEE7D7;     /* secondary backgrounds, soft borders */
+  --paper: #FFFDF8;          /* light surfaces (form, windows) */
+  --forest: #294D3D;         /* signature colour */
+  --forest-dark: #1F3B2F;    /* footer, text on light */
+  --sage: #DCE4D8;           /* bands */
+  --sage-dark: #C5D1C0;
+  --red: #A64032;            /* small accents */
+  --red-dark: #8A3328;
+  --charcoal: #292D28;       /* text */
+  --grey: #5D625B;           /* secondary text */
+  --line: rgba(41, 45, 40, 0.16);
+  --wood: #E6D7BA;           /* cuckoo clock house, tags */
+  --larch: #8A5A34;          /* dark wood: carvings, frames */
+  --larch-light: #C9A47A;
+  --ochre: #E0A63A;          /* sun, small highlights */
+  --cork-beige: #E2D2B2;     /* cork board of the blog */
+  --frame-wood: #B98E5F;     /* frame of the board */
+
+  /* Fonts --------------------------------------------------------------- */
+  --font-heading: "Grenze", "Alegreya", "Alegreya SemiBold", "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", "URW Palladio L", "P052", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-weight: 600;
+
+  /* Text sizes (adapt to the screen) ------------------------------------ */
+  --text-s: 0.875rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --heading-3: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --heading-2: clamp(1.85rem, 1.5rem + 1.6vw, 2.75rem);
+  --heading-1: clamp(2.35rem, 1.8rem + 2.8vw, 4.1rem);
+
+  /* Spacing ------------------------------------------------------------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --section-space: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);  /* side margin of the page */
+  --max-width: 76rem;                              /* maximum content width */
+
+  /* Details ------------------------------------------------------------- */
+  --radius: 10px;
+  --radius-large: 18px;
+  --stitch: 1.5px dashed;    /* hand-"stitched" borders */
+  --header-height: 4.5rem;
+  --transition: 180ms ease;
+}

@@ -1,128 +1,182 @@
-# El Gnomo — mockup navigabile
+# El Gnomo — clickable mockup
 
-Proposta di sito per El Gnomo, negozio di regali e souvenir a Caprile.
-È un mockup dimostrativo di un **sito vetrina semplice**, da mostrare a Manuel come base di partenza: niente backend, niente invio di dati. L'unico servizio esterno è la mappa di Google nella pagina Come trovarci.
-HTML, CSS e JavaScript semplici, senza framework né installazioni.
+A website proposal for El Gnomo, a gift and souvenir shop in Caprile (Dolomites).
+It is a demo mockup of a **simple showcase site**, to show Manuel as a starting point. There is no backend and no data is sent anywhere. The only external service is the Google map on the Find us page.
+It is plain HTML, CSS and JavaScript: no framework, no build step, nothing to install.
 
-## Versioni precedenti
+The site's text is in Italian (it is for Italian visitors). All code, file names and comments are in English.
 
-Nella cartella `versioni/` ci sono copie complete delle versioni precedenti, da riprendere se Manuel vorrà ampliare il sito:
-
-- `versioni/2026-12-03-con-blog-e-modulo/`: la versione con il **blog** (sezione in homepage, voce di menu e pagina `articolo/`) e il **modulo di contatto** collegato alle foto degli Ultimi arrivi («Chiedi informazioni»). Con il server acceso si apre da **http://localhost:8000/versioni/2026-12-03-con-blog-e-modulo/**.
-
-Per reintrodurre il blog servono da quella copia `articolo/`, `contenuti/diario.js`, `assets/js/diario.js`, la sezione `#diario` di `index.html`, la voce «Blog» in `GNOMO.menu` e le regole CSS «D. Diario», «Articolo del blog» e «D. Blog» di `stile.css`. Per il modulo: `assets/js/modulo.js`, il `<form>` di `index.html` e le regole CSS del modulo.
-
-## Aprire il mockup
-
-Dalla cartella del progetto:
+## Project structure
 
 ```
-python3 servi.py
+site/                    the website (the only folder that gets published)
+  index.html             homepage
+  the-shop/              "Il negozio" page
+  latest-arrivals/       "Ultimi arrivi" page
+  find-us/               "Come trovarci" page
+  content/site.js        shop details, menu, person, weather, cuckoo settings
+  content/arrivals.js    latest-arrivals posts
+  assets/css/            theme.css (colours, fonts, spacing), styles.css (components)
+  assets/js/             layout.js, cuckoo.js, arrivals.js (logic)
+  assets/fonts/          Grenze (headings) + licence
+  assets/img/            trail-map.svg and photos/
+materials/               unused or reference images (not published)
+archive/                 frozen copy of an earlier version (not published)
+serve.py                 local preview server
+.github/workflows/       automatic deployment to GitHub Pages
 ```
 
-poi aprite **http://localhost:8000** nel browser.
-`servi.py` è un piccolo server che dice al browser di non conservare copie vecchie delle pagine: dopo ogni modifica basta ricaricare. Con `python3 -m http.server 8000` il sito funziona lo stesso, ma il browser può continuare a mostrare versioni vecchie delle pagine interne.
+## Previewing locally
 
-La versione archiviata (vedi sotto) ha in basso un'etichetta rossa «Versione archiviata», per non confonderla con il sito attuale.
-Il server serve perché i link del menu puntano a cartelle (`/el-gnomo/`, `/ultimi-arrivi/`, `/come-trovarci/`).
+From the project folder:
 
-## Dove si modifica cosa
+```
+python serve.py
+```
 
-| Cosa | File |
+then open **http://localhost:8000** in the browser (`python serve.py 8080` to use another port).
+`serve.py` serves the `site/` folder and tells the browser not to keep old copies of the pages, so after every change you just reload.
+You need a server (not just double-clicking `index.html`) because the menu links point to folders (`the-shop/`, `latest-arrivals/`, `find-us/`).
+
+## Publishing (GitHub Pages, free)
+
+The site is published automatically by `.github/workflows/deploy.yml` every time you push to the `main` branch.
+
+One-time setup:
+
+1. Create a free account on github.com (if you don't have one) and a new **empty** repository, e.g. `el-gnomo`. It can be public or private (private Pages needs a paid plan, so use public for the free tier).
+2. In this folder, connect it and push:
+   ```
+   git remote add origin https://github.com/<your-user>/el-gnomo.git
+   git push -u origin main
+   ```
+3. On GitHub: repository → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Open the **Actions** tab and wait for the "Deploy to GitHub Pages" run to turn green (about a minute). If the first run started before step 3 and failed, click **Re-run jobs**.
+5. The site is live at **https://&lt;your-user&gt;.github.io/el-gnomo/**. Send that link to the client.
+
+After that, **every update is just**:
+
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Notes:
+- Every page has `<meta name="robots" content="noindex">`, so the preview won't show up on Google. Remove it when the site goes live for real.
+- All links are relative, so the site works both at `github.io/el-gnomo/` and on its own domain later.
+- Browser cache: CSS and JS are loaded with `?v=35`. If, after a deploy, someone still sees an old version, bump the number (e.g. to `v=36`) in the `<link>`/`<script>` tags of the four `index.html` files.
+
+## Archived version
+
+`archive/2026-12-03-with-blog-and-form/` is a complete copy of the previous version, kept in case Manuel wants to extend the site later. It is a frozen snapshot: its files still have their original Italian names and it is not published. It has the **blog** (homepage section, menu item and `articolo/` page) and the **contact form** linked to the Latest arrivals photos («Chiedi informazioni»). To view it:
+
+```
+cd archive/2026-12-03-with-blog-and-form
+python -m http.server 8000
+```
+
+It shows a red «Versione archiviata» label at the bottom so it isn't confused with the current site.
+
+To bring the blog back, take `articolo/`, `contenuti/diario.js`, `assets/js/diario.js`, the `#diario` section of `index.html`, the «Blog» item in `GNOMO.menu` and the CSS rules «D. Diario», «Articolo del blog» and «D. Blog» from `stile.css`. For the form: `assets/js/modulo.js`, the `<form>` in `index.html` and the form CSS rules. All of them need to be renamed to the English conventions used here.
+
+## Where to edit what
+
+| What | File |
 |---|---|
-| Testi, titoli e pulsanti di ogni pagina | `index.html`, `el-gnomo/index.html`, `ultimi-arrivi/index.html`, `come-trovarci/index.html` |
-| Voci del menu | `contenuti/sito.js` → `GNOMO.menu` |
-| Indirizzo, orari, chiusure, contatti (footer, contatti in homepage, Come trovarci) | `contenuti/sito.js` → `GNOMO.negozio` |
-| Profili social (banner in homepage e footer) | `contenuti/sito.js` → `GNOMO.social` |
-| Pagina delle recensioni (Tripadvisor) | `contenuti/sito.js` → `GNOMO.recensioni` |
-| Mappa di Come trovarci | `contenuti/sito.js` → `GNOMO.mappa` |
-| Persona in negozio (foto, nome, testi) | `contenuti/sito.js` → `GNOMO.persona` |
-| Altre persone dello staff (pagina Il negozio) | `contenuti/sito.js` → `GNOMO.staff` |
-| Meteo dimostrativo | `contenuti/sito.js` → `GNOMO.meteo` |
-| Cucù (ora esatta, ritmo dei rintocchi, volume, note) | `contenuti/sito.js` → `GNOMO.cucu` |
-| Ultimi arrivi | `contenuti/arrivi.js` |
-| Colori, caratteri, spaziature | `assets/css/tema.css` |
-| Aspetto dei componenti | `assets/css/stile.css` |
-| Logica (non serve toccarla per i contenuti) | `assets/js/` |
+| Texts, headings and buttons on each page | `site/index.html`, `site/the-shop/index.html`, `site/latest-arrivals/index.html`, `site/find-us/index.html` |
+| Menu items | `site/content/site.js` → `GNOMO.menu` |
+| Address, hours, closures, contacts (footer, homepage contacts, Find us) | `site/content/site.js` → `GNOMO.shop` |
+| Social profiles (homepage banner and footer) | `site/content/site.js` → `GNOMO.social` |
+| Reviews page (Tripadvisor) | `site/content/site.js` → `GNOMO.reviews` |
+| Map on Find us | `site/content/site.js` → `GNOMO.map` |
+| Person in the shop (photo, name, texts) | `site/content/site.js` → `GNOMO.person` |
+| Other staff members (The shop page) | `site/content/site.js` → `GNOMO.staff` |
+| Demo weather | `site/content/site.js` → `GNOMO.weather` |
+| Cuckoo (on the hour, call rhythm, volume, notes) | `site/content/site.js` → `GNOMO.cuckoo` |
+| Latest arrivals | `site/content/arrivals.js` |
+| Colours, fonts, spacing | `site/assets/css/theme.css` |
+| Look of the components | `site/assets/css/styles.css` |
+| Logic (no need to touch it for content) | `site/assets/js/` |
 
-Testata, menu, footer e lightbox sono componenti unici, condivisi da tutte le pagine.
+Header, menu, footer and lightbox are single components shared by every page.
 
-### Le pagine
-- **Homepage:** benvenuto, fascia di Manuel, ultimi arrivi (solo da guardare), recensioni su Tripadvisor (voto medio con le stelline, da aggiornare a mano in `GNOMO.recensioni.voto`, e un pulsante «Leggi le recensioni»), banner dei social (Facebook e TikTok, con tre anteprime video **finte**, fatte con foto del negozio e segnalate come esempio), contatti su una cartolina con due soli pulsanti, «Chiama il negozio» e «Scrivi un’email» (niente modulo). Indirizzo, orari e social restano nel piè di pagina.
-- **Il negozio** (cartella `el-gnomo/`): un impianto diverso dalla homepage, in tre parti raggiungibili dall'indice sotto il titolo:
-  1. **La storia:** racconto con foto e un «sentiero» a tappe con i segnavia bianco-rossi. Anni e tappe sono segnaposto, da compilare con la storia vera; per aggiungere una tappa si copia un `<li class="sentiero__tappa">`.
-  2. **Cosa trovi:** sei cartellini appesi (orologi a cucù, barometri, tovaglie, coltelli, sculture in legno, boccali) e il pulsante «Guarda gli ultimi arrivi».
-  3. **Lo staff:** Manuel con ritratto e testo (titolo e testo diversi da quelli della homepage: `titoloPagina` e `testoEsteso` in `GNOMO.persona`), poi le schede delle altre persone.
-- **Chiusura di tutte le pagine interne:** «Vieni a curiosare tra gli scaffali», con un cartello da sentiero in legno che indica le altre pagine del menu (le righe piccole sulle frecce sono `descrizione` in `GNOMO.menu`). La frase «aperti tutti i giorni» è in `assets/js/layout.js` (funzione `arrivederci`) e va aggiornata a mano se cambiano gli orari.
-- **Logo:** uno gnomo stilizzato visto di fronte (cappello ocra, barba crema, naso rosato), al posto del cappello rosso (troppo natalizio). Lo stesso gnomo, a inchiostro, è nel timbro della prima fascia. È nel codice come `ICONE.cappello` in `assets/js/layout.js`; l'icona della scheda del browser è nel `<link rel="icon">` di ogni pagina.
-- **Ultimi arrivi:** galleria per mese; le foto si aprono nella lightbox. «Chiedi informazioni» apre, dentro la lightbox, i pulsanti per chiamare o scrivere al negozio; l'email ha già come oggetto la pubblicazione e la foto guardata. Le foto sono in riquadri grandi, tre per riga sul computer e due sul telefono.
-- **Come trovarci:** su una carta dei sentieri disegnata (decorativa e generica, senza luoghi reali, file `assets/img/carta-sentieri.svg`). Sotto il titolo, affiancate e alla stessa altezza, la scheda con indirizzo, orari e contatti e la mappa di Google con «Indicazioni stradali» e «Apri in Google Maps».
+### The pages
+- **Homepage:** welcome, Manuel's band, latest arrivals (view only), Tripadvisor reviews (average rating with stars, updated by hand in `GNOMO.reviews.rating`, and a «Leggi le recensioni» button), social banner (Facebook and TikTok, with three **fake** video previews made from shop photos and marked as examples), contacts on a postcard with just two buttons, «Chiama il negozio» and «Scrivi un’email» (no form). Address, hours and social links stay in the footer.
+- **The shop** (`the-shop/` folder): a different layout from the homepage, in three parts reachable from the index below the title:
+  1. **The story:** narrative with photos and a "trail" of stops with white-red waymarks. Years and stops are placeholders, to be filled in with the real story; to add a stop, copy an `<li class="trail__stop">`.
+  2. **What you find:** six hanging tags (cuckoo clocks, barometers, tablecloths, knives, wood carvings, beer steins) and the «Guarda gli ultimi arrivi» button.
+  3. **The staff:** Manuel with a portrait and text (title and text differ from the homepage: `pageTitle` and `extendedText` in `GNOMO.person`), then the cards of the other people.
+- **Closing of every inner page:** «Vieni a curiosare tra gli scaffali», with a wooden trail signpost pointing to the other menu pages (the small lines on the arrows are `description` in `GNOMO.menu`). The phrase «aperti tutti i giorni» is in `site/assets/js/layout.js` (function `farewell`) and must be updated by hand if the hours change.
+- **Logo:** a stylised gnome seen from the front (ochre hat, cream beard, pink nose), instead of the red hat (too Christmassy). The same gnome, in ink, is in the stamp of the first band. It is in the code as `ICONS.hat` in `site/assets/js/layout.js`; the browser-tab icon is in the `<link rel="icon">` of each page.
+- **Latest arrivals:** gallery grouped by month; photos open in the lightbox. «Chiedi informazioni» shows, inside the lightbox, the buttons to call or email the shop; the email subject already mentions the post and the photo being viewed. Photos are in large tiles, three per row on desktop and two on phones.
+- **Find us:** on a drawn trail map (decorative and generic, no real places, file `site/assets/img/trail-map.svg`). Below the title, side by side and at the same height, the card with address, hours and contacts and the Google map with «Indicazioni stradali» and «Apri in Google Maps».
 
 ### Menu
-Le voci sono «Il negozio», «Ultimi arrivi» e «Come trovarci».
-Sotto i 1025 px di larghezza il menu diventa a tendina.
+The items are «Il negozio», «Ultimi arrivi» and «Come trovarci».
+Below 1025 px wide the menu becomes a dropdown.
 
-### Dati del negozio
-I testi tra **[parentesi quadre]** sono segnaposto e compaiono in corsivo tratteggiato.
-Scrivete al loro posto il dato reale, senza parentesi.
-Telefono ed email diventano link cliccabili quando non sono più segnaposto.
+### Shop details
+Text in **[square brackets]** is a placeholder and shows in dashed italics.
+Write the real data in its place, without the brackets.
+Phone and email become clickable links once they are no longer placeholders.
 
-### Sostituire un segnaposto con una foto
-Mettete la foto nella cartella principale del sito e indicate il nome del file:
-- **Manuel:** in `contenuti/sito.js` → `persona.foto: "manuel.jpg"`.
-- **Ultimi arrivi:** in `contenuti/arrivi.js` → `{ src: "nome.jpg", alt: "Descrizione" }`.
-- **Pagina Il negozio**, cartellini di «Cosa trovi»: cambiate `src` e `alt` dell'`<img>` in `el-gnomo/index.html`.
+### Replacing a placeholder with a photo
+Put the photo in `site/assets/img/photos/` (lowercase, hyphens, no spaces, e.g. `manuel.jpg`) and set the path:
+- **Manuel:** in `site/content/site.js` → `person.photo: "assets/img/photos/manuel.jpg"`.
+- **Latest arrivals:** in `site/content/arrivals.js` → `{ src: "assets/img/photos/name.jpg", alt: "Descrizione" }`.
+- **The shop page**, «Cosa trovi» tags: change `src` and `alt` of the `<img>` in `site/the-shop/index.html`.
 
-### Aggiungere una pubblicazione agli Ultimi arrivi
-In `contenuti/arrivi.js` copiate un blocco e incollatelo in cima all'elenco:
+### Adding a post to Latest arrivals
+In `site/content/arrivals.js` copy a block and paste it at the top of the list:
 
 ```js
 {
-  id: "presepi-legno",            // unico
-  data: "2026-12-04",             // AAAA-MM-GG
-  didascalia: "Presepi in legno", // oppure null
-  foto: [
-    { src: "presepe-1.jpg", alt: "Descrizione della foto" },
-    { src: "presepe-2.jpg", alt: "Descrizione della foto" }
+  id: "wooden-nativity",          // unique
+  date: "2026-12-04",             // YYYY-MM-DD
+  caption: "Presepi in legno",    // or null
+  photos: [
+    { src: "assets/img/photos/nativity-1.jpg", alt: "Descrizione della foto" },
+    { src: "assets/img/photos/nativity-2.jpg", alt: "Descrizione della foto" }
   ]
 },
 ```
 
-L'ordine segue la data. La homepage mostra da sola le 4 pubblicazioni più recenti, solo da guardare. La pagina Ultimi arrivi le mostra tutte, divise per mese: lì le foto si aprono nella lightbox, con «Chiedi informazioni» per chiamare o scrivere al negozio.
+The order follows the date. The homepage automatically shows the 4 most recent posts, view only. The Latest arrivals page shows them all, grouped by month: there the photos open in the lightbox, with «Chiedi informazioni» to call or email the shop.
 
-### Cambiare lo stile
-In `assets/css/tema.css` trovate palette, famiglie dei caratteri, dimensioni dei testi e spaziature.
-I decori di montagna e artigianali (carta con quadretti fitti come un tessuto e appena stropicciata, timbro e francobolli postali, bordi di carta strappata attorno alla fascia di Manuel e, sul suo fondo, una tovaglia tirolese tono su tono, appena accennata, timbro «NEW» negli Ultimi arrivi, profilo di montagne nel piè di pagina, curve di livello nel benvenuto, linee tremolanti come disegnate a mano, angoli irregolari, cuciture, foto appuntate col nastro a quadretti) stanno tutti nel blocco «TOCCHI DI MONTAGNA» in fondo a `assets/css/stile.css`: togliendolo il sito torna a uno stile più sobrio.
-I titoli usano Grenze, un carattere da libro con un accenno di gotico: il file è incluso in `assets/fonts/` (licenza SIL Open Font License, in `OFL-Grenze.txt`), quindi si vede su qualsiasi computer. Per tornare al carattere di prima basta togliere `"Grenze",` da `--font-titoli` in `tema.css`. I testi usano Source Sans 3 se è installato, altrimenti caratteri simili di sistema; per includerlo nel sito mettete i file `.woff2` in `assets/fonts/` e togliete il commento al blocco `@font-face` in `tema.css`.
+### Changing the style
+`site/assets/css/theme.css` holds the palette, font families, text sizes and spacing.
+The mountain and craft decorations (squared paper as fine as a fabric weave and slightly crumpled, postage stamp and postmarks, torn-paper edges around Manuel's band with a barely visible tone-on-tone Tyrolean tablecloth behind it, the «NEW» stamp in Latest arrivals, the mountain profile in the footer, contour lines in the welcome, wobbly hand-drawn lines, irregular corners, stitching, photos pinned with checked tape) are all in the «MOUNTAIN TOUCHES» block at the bottom of `site/assets/css/styles.css`: remove it and the site goes back to a plainer style.
+Headings use Grenze, a book face with a hint of gothic. The file is included in `site/assets/fonts/` (SIL Open Font License, in `OFL-Grenze.txt`), so it shows on any computer. To go back to the previous font, remove `"Grenze",` from `--font-heading` in `theme.css`. Body text uses Source Sans 3 if it is installed, otherwise similar system fonts; to include it in the site, put the `.woff2` files in `site/assets/fonts/` and uncomment the `@font-face` block in `theme.css`.
 
-## Cosa è simulato o ancora da fare
+## What is simulated or still to do
 
-- **Meteo:** il dato è fisso e segnalato come «esempio». Non c'è collegamento a un servizio meteo.
-- **Mappa:** è un riquadro di Google Maps senza chiave, costruito come una ricerca per indirizzo (`maps.google.com/maps?q=…&output=embed`). Per spostarla basta cambiare `ricerca` in `GNOMO.mappa`: non serve incollare il codice «Incorpora una mappa» di Google, che ha un formato diverso. Carica contenuti e cookie di Google: sul sito definitivo va citata nell'informativa privacy (oppure caricata solo dopo un clic del visitatore).
-- **Cucù:**
-  - Funziona come un vero cucù: allo scoccare di ogni ora chiama tante volte quante sono le ore (alle 15 tre volte, a mezzogiorno dodici), solo se la pagina è visibile.
-  - Cliccando l'orologio fa un solo «cucù».
-  - Il suono è sempre acceso all'apertura di ogni pagina ed è sintetizzato al momento (non c'è un file audio da caricare); il pulsante accanto all'orologio lo spegne solo finché si resta sulla pagina.
-  - Attenzione: i browser, e Brave in modo particolare, non lasciano suonare una pagina finché il visitatore non l'ha toccata almeno una volta. Allo scoccare dell'ora il cucù prova due strade: il motore audio del browser e, se è bloccato, un piccolo file audio creato al momento. Se sono bloccate entrambe, il cucù si affaccia in silenzio e il fumetto dice «Tocca per sentirlo»: toccando la pagina, i rintocchi rimasti si sentono subito. Finché il suono è bloccato, il pulsante dell'audio lampeggia piano.
-  - Per farlo suonare sempre da solo sul computer del negozio: in Brave aprite `brave://settings/content/autoplay` e aggiungete l'indirizzo del sito tra quelli consentiti (in Firefox, Safari ed Edge la voce si chiama «Riproduzione automatica» nelle impostazioni del sito). In alternativa basta un clic qualsiasi sulla pagina dopo averla aperta.
-  - A ogni «cucù» l'orologio vibra, ai lati della finestrella compaiono le onde sonore e sotto la testata un fumetto «Cucù!»: così si capisce da dove arriva il suono.
-  - Con «riduci movimento» attivo, niente movimenti: pendolo fermo, sportello e uccellino cambiano solo di opacità.
-- **Ultimi arrivi:** le foto sono del negozio, ma date e raggruppamenti sono di esempio. L'ultima pubblicazione mostra come appaiono i segnaposto.
-- **Dati del negozio:**
-  - Indirizzo, telefono (cellulare), email, pagina Facebook e l'elenco «Cosa trovate» vengono dalla scheda pubblica del negozio su visitdolomitibellunesi.com: vanno confermati con Manuel. Altrove compare anche un numero fisso (0437 721318) che non ho potuto verificare, per questo non è nel sito.
-  - Orari e profilo TikTok sono stati forniti dal negozio. Le chiusure straordinarie non sono mostrate: per indicarne una si scrive in `GNOMO.negozio.chiusure` e il blocco ricompare in Come trovarci.
-  - I testi descrittivi sono lorem ipsum.
-  - Manca la foto di Manuel.
-  - Storia del negozio (anni e tappe) e schede dello staff sono segnaposto: le due schede accanto a Manuel vanno compilate o tolte in `GNOMO.staff`.
-  - Manca un logo vero: «El Gnomo» è un logo testuale provvisorio.
-- **Foto:** sono larghe 550 px. Vanno bene su smartphone, ma su schermi grandi risultano un po' morbide, soprattutto nella lightbox. Per la versione definitiva servono gli originali in alta risoluzione (almeno 1600 px).
+- **Weather:** the value is fixed and marked «esempio». There is no connection to a weather service.
+- **Map:** a Google Maps frame without an API key, built as an address search (`maps.google.com/maps?q=…&output=embed`). To move it, just change `query` in `GNOMO.map`: you don't need Google's «Embed a map» code, which has a different format. It loads Google content and cookies: on the final site it must be mentioned in the privacy notice (or loaded only after a visitor click).
+- **Cuckoo:**
+  - It works like a real cuckoo clock: on the hour it calls as many times as the hour (three times at 15:00, twelve at noon), only if the page is visible.
+  - Clicking the clock gives a single «cucù».
+  - Sound is always on when a page opens and is synthesized on the fly (no audio file to load); the button next to the clock mutes it only while you stay on the page.
+  - Note: browsers, and Brave in particular, don't let a page play sound until the visitor has touched it at least once. On the hour the cuckoo tries two ways: the browser's audio engine and, if that is blocked, a small audio file created on the fly. If both are blocked, the cuckoo comes out silently and the bubble says «Tocca per sentirlo»: tapping the page plays the remaining calls immediately. While sound is blocked, the sound button pulses gently.
+  - To make it always play by itself on the shop computer: in Brave open `brave://settings/content/autoplay` and add the site address to the allowed ones (in Firefox, Safari and Edge the setting is called «Autoplay» in the site settings). Alternatively, any click on the page after opening it is enough.
+  - On every «cucù» the clock shakes, sound waves appear beside the little window and a «Cucù!» bubble appears below the header, so it's clear where the sound comes from.
+  - With «reduce motion» on, nothing moves: the pendulum is still, door and bird only change opacity.
+  - To test it from the browser console: `GNOMO.cuckoo.test(3)`.
+- **Latest arrivals:** the photos are of the shop, but dates and groupings are examples. The last post shows how placeholders look.
+- **Shop details:**
+  - Address, phone (mobile), email, Facebook page and the «Cosa trovate» list come from the shop's public listing on visitdolomitibellunesi.com: to be confirmed with Manuel. A landline (0437 721318) also appears elsewhere but could not be verified, so it is not on the site.
+  - Opening hours and the TikTok profile were provided by the shop. Special closures are not shown: to add one, write it in `GNOMO.shop.closures` and the block reappears on Find us.
+  - Descriptive texts are lorem ipsum.
+  - Manuel's photo is missing.
+  - The shop's story (years and stops) and the staff cards are placeholders: the two cards next to Manuel must be filled in or removed in `GNOMO.staff`.
+  - There is no real logo yet: «El Gnomo» is a provisional text logo.
+- **Photos:** they are 550 px wide. Fine on smartphones, but slightly soft on large screens, especially in the lightbox. The final version needs the high-resolution originals (at least 1600 px).
 
-## Note sugli asset
-Le foto originali sono rimaste intatte nella cartella principale.
-Ho aggiunto due file derivati:
-- `orologi-cucu.jpg`, una copia di `orologi cucu` (file senza estensione, che alcuni server non riconoscono come immagine);
-- `gnomi-attorno-al-fuoco.jpg`, un ritaglio di `71e38785b46f2c22b0ed9148692b4988.jpg` senza le frecce di scorrimento rimaste ai bordi dell'immagine.
-
-Le immagini del blog (`Caprile-3-1038x576.webp` e quella degli gnomi) ora non sono usate; sembrano provenire dal web: se il blog torna, va verificato di poterle usare.
-`tovaglia.jpg` e `tovsglia2.jpg` sono solo riferimenti per il motivo della tovaglia, non compaiono nel sito.
-`cucu` è identico a `cucu.jpg` e non viene usato.
+## Asset notes
+Only the photos used by the site are in `site/assets/img/photos/`, renamed in English (e.g. `negozio interno.jpg` → `shop-interior.jpg`, `caption (3).jpg` → `alpine-tablecloths.jpg`).
+`materials/` keeps everything else, unpublished:
+- `gnomes-around-fire-original.jpg` and its crop `gnomes-around-fire-cropped.jpg` (without the leftover scroll arrows), and `caprile-blog-image.webp`: blog images, currently unused. They seem to come from the web: if the blog comes back, check that they can be used.
+- `tablecloth-pattern-reference-1/2.jpg`: references for the tablecloth pattern only, not shown on the site.
+- `torn-paper-reference.jpeg`: reference for the torn-paper edge.
+- `shop-exterior-alt.jpg`, `shop-front.jpg`, `unused-*.jpg`: spare shop photos.
+- `cuckoo-clock-wall-duplicate.jpg` and `cuckoo-clocks-duplicate.jpg`: the original extension-less copies (`cucu`, `orologi cucu`), identical to the photos in use.

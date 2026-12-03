@@ -63,7 +63,7 @@ git push
 ```
 
 Notes:
-- Every page has `<meta name="robots" content="noindex">`, so the preview won't show up on Google. Remove it when the site goes live for real.
+- Search engines: every page has `<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">`, so the preview (pages and photos) stays out of Google and other search engines. Don't add a robots.txt that blocks the site: crawlers would then never read this tag. When the site goes live for real, remove the tag from the four `index.html` files.
 - All links are relative, so the site works both at `github.io/el-gnomo/` and on its own domain later.
 - Browser cache: CSS and JS are loaded with `?v=35`. If, after a deploy, someone still sees an old version, bump the number (e.g. to `v=36`) in the `<link>`/`<script>` tags of the four `index.html` files.
 

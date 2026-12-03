@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il negozio · El Gnomo</title>
+  <meta name="description" content="Il negozio El Gnomo a Caprile: regali e souvenir nelle Dolomiti.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.2 19.2C7.4 13 9.6 6.6 13.4 2.6c.9-.9 2.3-1 3.3-.2l1.6 1.3-2.2-.2c-.9 0-1.5.6-1.6 1.5-.5 4.6.4 9.6 2.4 14.2z' fill='%23A64032'/%3E%3Crect x='2' y='18.5' width='20' height='3.5' rx='1.5' fill='%23294D3D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/tema.css?v=21">
+  <link rel="stylesheet" href="../assets/css/stile.css?v=21">
+  <script src="../contenuti/sito.js?v=21" defer></script>
+  <script src="../assets/js/layout.js?v=21" defer></script>
+  <script src="../assets/js/cucu.js?v=21" defer></script>
+</head>
+<body data-pagina="el-gnomo">
+  <div id="testata"></div>
+
+  <main id="contenuto">
+    <header class="contenitore intestazione-pagina">
+      <p class="occhiello">Il negozio</p>
+      <h1>Tra gli scaffali di El Gnomo</h1>
+      <p class="introduzione">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna, cras justo odio dapibus ac facilisis in.</p>
+    </header>
+
+    <div class="contenitore">
+      <div class="bottega-foto">
+        <figure><img src="../negozio%20interno.jpg" alt="Il bancone di El Gnomo, con oggetti appesi al soffitto e scaffali pieni" width="550" height="413" fetchpriority="high"></figure>
+        <figure><img src="../negozio.jpg" alt="Espositori di cartoline e souvenir nel negozio" width="550" height="413"></figure>
+        <figure><img src="../caption.jpg" alt="Scaffali di legno con oggetti decorativi e un tavolo con tovaglie" width="550" height="413"></figure>
+      </div>
+    </div>
+
+    <section class="sezione" aria-labelledby="titolo-bottega">
+      <div class="contenitore colonne-testo">
+        <h2 id="titolo-bottega">Un negozio da girare con calma</h2>
+        <div class="colonne-testo__corpo">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Aenean eu leo quam, pellentesque ornare sem lacinia quam venenatis vestibulum. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <p>Vestibulum id ligula porta felis euismod semper. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec sed odio dui.</p>
+          <p>Curabitur blandit tempus porttitor. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec ullamcorper nulla non metus auctor fringilla.</p>
+          <p>Sed posuere consectetur est at lobortis. Etiam porta sem malesuada magna mollis euismod.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chi lavora in negozio: dati in contenuti/sito.js → GNOMO.persona -->
+    <section class="persona sezione" id="chi-vi-accoglie" data-persona="pagina" aria-label="Chi vi accoglie in negozio"></section>
+
+    <section class="sezione" aria-labelledby="titolo-galleria">
+      <div class="contenitore">
+        <div class="titolo-sezione">
+          <div class="titolo-sezione__testi">
+            <p class="occhiello">Dentro e fuori</p>
+            <h2 id="titolo-galleria">Qualche angolo del negozio</h2>
+          </div>
+        </div>
+        <ul class="galleria">
+          <li><figure><div class="galleria__foto"><img src="../l-esterno-del-negozio.jpg" alt="La facciata del negozio con i balconi fioriti e le persiane rosse" width="550" height="413" loading="lazy"></div><figcaption>La facciata</figcaption></figure></li>
+          <li><figure><div class="galleria__foto"><img src="../girando-nel-negozio.jpg" alt="Pareti di boccali e piatti decorati" width="550" height="413" loading="lazy"></div><figcaption>Boccali e piatti</figcaption></figure></li>
+          <li><figure><div class="galleria__foto"><img src="../cucu.jpg" alt="Parete di orologi a cucù" width="550" height="413" loading="lazy"></div><figcaption>La parete dei cucù</figcaption></figure></li>
+          <li><figure><div class="galleria__foto"><img src="../caption%20(2).jpg" alt="Cuscini e tovaglie davanti agli scaffali della maglieria" width="550" height="413" loading="lazy"></div><figcaption>Tessili e maglieria</figcaption></figure></li>
+          <li><figure><div class="galleria__foto"><img src="../l-esterno-del-negozio%20(1).jpg" alt="L'angolo del negozio con gli espositori di cartoline all'esterno" width="550" height="413" loading="lazy"></div><figcaption>Cartoline sulla porta</figcaption></figure></li>
+          <li><figure><div class="galleria__foto"><div class="segnaposto" role="img" aria-label="Segnaposto: Foto vetrina d'inverno"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="35" cy="11" r="4" fill="currentColor"/><path d="M4 31l12-16 8 10 5-6 15 12z" fill="currentColor"/></svg><span class="segnaposto__etichetta">Foto vetrina d'inverno</span></div></div><figcaption>[Didascalia]</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contenitore" style="padding-bottom: var(--spazio-sezione)" aria-labelledby="titolo-chiusura">
+      <div class="chiusura">
+        <h2 id="titolo-chiusura">Le novità del negozio finiscono in bacheca, foto dopo foto.</h2>
+        <a class="pulsante" href="../ultimi-arrivi/">Vedi gli ultimi arrivi <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="pulsante__freccia"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="piede"></div>
+</body>
+</html>

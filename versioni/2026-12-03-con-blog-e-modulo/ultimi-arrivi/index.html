@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimi arrivi · El Gnomo</title>
+  <meta name="description" content="Le novità arrivate da El Gnomo, a Caprile.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.2 19.2C7.4 13 9.6 6.6 13.4 2.6c.9-.9 2.3-1 3.3-.2l1.6 1.3-2.2-.2c-.9 0-1.5.6-1.6 1.5-.5 4.6.4 9.6 2.4 14.2z' fill='%23A64032'/%3E%3Crect x='2' y='18.5' width='20' height='3.5' rx='1.5' fill='%23294D3D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/tema.css?v=21">
+  <link rel="stylesheet" href="../assets/css/stile.css?v=21">
+  <script src="../contenuti/sito.js?v=21" defer></script>
+  <script src="../contenuti/arrivi.js?v=21" defer></script>
+  <script src="../assets/js/layout.js?v=21" defer></script>
+  <script src="../assets/js/cucu.js?v=21" defer></script>
+  <script src="../assets/js/bacheca.js?v=21" defer></script>
+</head>
+<body data-pagina="ultimi-arrivi">
+  <div id="testata"></div>
+
+  <main id="contenuto">
+    <header class="contenitore intestazione-pagina">
+      <svg class="timbro-new" viewBox="0 0 160 80" aria-hidden="true">
+        <defs>
+          <filter id="timbro-new-inchiostro" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grana"/>
+            <feColorMatrix in="grana" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="buchi"/>
+            <feComposite in="SourceGraphic" in2="buchi" operator="in" result="consumato"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="onde"/>
+            <feDisplacementMap in="consumato" in2="onde" scale="1.6"/>
+          </filter>
+        </defs>
+        <g filter="url(#timbro-new-inchiostro)">
+          <rect x="4" y="4" width="152" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+          <rect x="12" y="12" width="136" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text x="80" y="57" text-anchor="middle" font-size="40" letter-spacing="6">NEW</text>
+        </g>
+      </svg>
+      <p class="occhiello">La bacheca del negozio</p>
+      <h1>Ultimi arrivi</h1>
+      <p class="introduzione">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo, aenean lacinia bibendum nulla sed consectetur.</p>
+      <p class="nota-demo">Pubblicazioni e date di esempio · toccate una foto per vederle tutte</p>
+    </header>
+
+    <!-- Le pubblicazioni si modificano in contenuti/arrivi.js -->
+    <div class="contenitore" data-arrivi="bacheca"></div>
+
+    <section class="contenitore" style="padding-block: var(--spazio-sezione)" aria-labelledby="titolo-chiusura">
+      <div class="chiusura">
+        <h2 id="titolo-chiusura">Avete visto qualcosa che fa per voi?</h2>
+        <a class="pulsante" href="../#contatti">Scrivete al negozio <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="pulsante__freccia"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="piede"></div>
+</body>
+</html>

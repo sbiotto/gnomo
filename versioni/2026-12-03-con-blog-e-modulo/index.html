@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it" data-base="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Gnomo · Regali e souvenir a Caprile</title>
+  <meta name="description" content="El Gnomo, negozio di regali e souvenir a Caprile, nelle Dolomiti.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.2 19.2C7.4 13 9.6 6.6 13.4 2.6c.9-.9 2.3-1 3.3-.2l1.6 1.3-2.2-.2c-.9 0-1.5.6-1.6 1.5-.5 4.6.4 9.6 2.4 14.2z' fill='%23A64032'/%3E%3Crect x='2' y='18.5' width='20' height='3.5' rx='1.5' fill='%23294D3D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/tema.css?v=21">
+  <link rel="stylesheet" href="assets/css/stile.css?v=21">
+  <!-- Contenuti modificabili -->
+  <script src="contenuti/sito.js?v=21" defer></script>
+  <script src="contenuti/arrivi.js?v=21" defer></script>
+  <script src="contenuti/diario.js?v=21" defer></script>
+  <!-- Componenti -->
+  <script src="assets/js/layout.js?v=21" defer></script>
+  <script src="assets/js/cucu.js?v=21" defer></script>
+  <script src="assets/js/bacheca.js?v=21" defer></script>
+  <script src="assets/js/diario.js?v=21" defer></script>
+  <script src="assets/js/modulo.js?v=21" defer></script>
+</head>
+<body data-pagina="home">
+  <div id="testata"></div>
+
+  <main id="contenuto">
+
+    <!-- A. Benvenuto nel negozio =========================================== -->
+    <section class="benvenuto" id="benvenuto" aria-labelledby="titolo-benvenuto">
+      <div class="contenitore benvenuto__griglia">
+        <div class="benvenuto__testo">
+          <p class="occhiello">Regali e souvenir · Caprile, Dolomiti</p>
+          <h1 id="titolo-benvenuto">Da El Gnomo si entra per <em>curiosare</em></h1>
+          <p class="introduzione">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit tempus porttitor, maecenas faucibus mollis interdum. Nulla vitae elit libero, a pharetra augue, donec sed odio dui.</p>
+        </div>
+
+        <figure class="benvenuto__foto">
+          <div class="benvenuto__principale">
+            <img src="il-negozio-con-lo-sfondo.jpg" alt="Il negozio El Gnomo a Caprile, una casa bianca con balconi in legno e fiori, con le Dolomiti alle spalle" width="550" height="413" fetchpriority="high">
+          </div>
+          <div class="benvenuto__dettaglio">
+            <img src="ingresso.jpg" alt="L'ingresso del negozio sotto l'insegna in legno «El Gnomo»" width="550" height="413">
+          </div>
+          <!-- Timbro decorativo a inchiostro -->
+          <svg class="timbro" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <filter id="timbro-inchiostro" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="grana"/>
+                <feColorMatrix in="grana" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="buchi"/>
+                <feComposite in="SourceGraphic" in2="buchi" operator="in" result="consumato"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="onde"/>
+                <feDisplacementMap in="consumato" in2="onde" scale="1.6"/>
+              </filter>
+              <path id="timbro-giro" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/>
+            </defs>
+            <g filter="url(#timbro-inchiostro)">
+              <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.6"/>
+              <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text><textPath href="#timbro-giro" textLength="222" lengthAdjust="spacing">EL GNOMO · CAPRILE · DOLOMITI ·</textPath></text>
+              <g transform="translate(50 51) scale(1.55) translate(-12 -12)">
+                <path d="M5.2 19.2C7.4 13 9.6 6.6 13.4 2.6c.9-.9 2.3-1 3.3-.2l1.6 1.3-2.2-.2c-.9 0-1.5.6-1.6 1.5-.5 4.6.4 9.6 2.4 14.2z" fill="currentColor"/>
+                <path d="M3.4 18.6h17.2a1.4 1.4 0 0 1 0 2.8H3.4a1.4 1.4 0 0 1 0-2.8z" fill="currentColor"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption class="benvenuto__didascalia"><span data-icona="monti"></span>Il negozio, con le Dolomiti alle spalle</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- B. Il negozio e chi ci lavora =====================================
+         Foto, nome e testi si modificano in contenuti/sito.js → GNOMO.persona -->
+    <section class="persona sezione" id="bottega" data-persona="fascia" aria-label="Chi vi accoglie in negozio"></section>
+
+    <!-- C. Ultimi arrivi ================================================== -->
+    <section class="sezione" id="ultimi-arrivi" aria-labelledby="titolo-arrivi">
+      <div class="contenitore">
+        <div class="titolo-sezione">
+          <div class="titolo-sezione__testi">
+            <!-- Timbro decorativo «NEW» -->
+          <svg class="timbro-new" viewBox="0 0 160 80" aria-hidden="true">
+            <defs>
+              <filter id="timbro-new-inchiostro" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grana"/>
+                <feColorMatrix in="grana" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="buchi"/>
+                <feComposite in="SourceGraphic" in2="buchi" operator="in" result="consumato"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="onde"/>
+                <feDisplacementMap in="consumato" in2="onde" scale="1.6"/>
+              </filter>
+            </defs>
+            <g filter="url(#timbro-new-inchiostro)">
+              <rect x="4" y="4" width="152" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+              <rect x="12" y="12" width="136" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <text x="80" y="57" text-anchor="middle" font-size="40" letter-spacing="6">NEW</text>
+            </g>
+          </svg>
+            <p class="occhiello">Ultimi arrivi</p>
+            <h2 id="titolo-arrivi">Appena sistemato sugli scaffali</h2>
+            <p class="introduzione">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod.</p>
+            <p class="nota-demo">Pubblicazioni e date di esempio</p>
+          </div>
+          <a class="link-freccia" href="ultimi-arrivi/">Sfoglia tutta la bacheca <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="pulsante__freccia"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+        </div>
+        <div data-arrivi="vetrina"></div>
+      </div>
+    </section>
+
+    <!-- D. Blog di El Gnomo ================================================
+         Anteprime in contenuti/diario.js -->
+    <section class="diario sezione" id="diario" aria-labelledby="titolo-diario">
+      <div class="contenitore">
+        <div class="titolo-sezione">
+          <div class="titolo-sezione__testi">
+            <p class="occhiello">Il blog di El Gnomo</p>
+            <h2 id="titolo-diario">Racconti dal negozio e dai dintorni</h2>
+          </div>
+        </div>
+        <div data-diario></div>
+      </div>
+    </section>
+
+    <!-- E. Scrivi al negozio (ultima sezione prima del footer) ========== -->
+    <section class="sezione contatti" id="contatti" aria-labelledby="titolo-contatti">
+      <div class="contenitore contatti__griglia">
+        <div class="contatti__intro">
+          <p class="occhiello">Scrivi al negozio</p>
+          <h2 id="titolo-contatti">Hai una domanda? Chiedi pure!</h2>
+          <p class="introduzione">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id elit non mi porta gravida at eget metus, vestibulum id ligula porta.</p>
+        </div>
+
+        <form class="modulo" id="modulo-contatti" novalidate aria-labelledby="titolo-contatti">
+          <!-- Riferimento alla foto scelta nella lightbox della pagina Ultimi arrivi -->
+          <div class="riferimento" tabindex="-1" role="group" aria-label="Foto di riferimento" hidden>
+            <div class="riferimento__anteprima"></div>
+            <div class="riferimento__testi">
+              <span class="riferimento__titolo"></span>
+              <span class="riferimento__dettagli"></span><br>
+              <span class="riferimento__codice"></span>
+            </div>
+            <button class="riferimento__rimuovi" type="button">Rimuovi</button>
+          </div>
+          <input type="hidden" name="arrivo">
+          <input type="hidden" name="foto">
+
+          <div class="modulo__campi">
+            <div class="campo">
+              <label for="campo-nome">Nome</label>
+              <input id="campo-nome" name="nome" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="errore-nome" required>
+              <p class="campo__errore" id="errore-nome" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="campo-email">Email</label>
+              <input id="campo-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-describedby="errore-email" required>
+              <p class="campo__errore" id="errore-email" aria-live="polite"></p>
+            </div>
+            <div class="campo campo--intero">
+              <label for="campo-messaggio">Messaggio</label>
+              <textarea id="campo-messaggio" name="messaggio" rows="5" aria-describedby="errore-messaggio" required></textarea>
+              <p class="campo__errore" id="errore-messaggio" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="modulo__piede">
+            <p class="nota-demo">Nessun dato viene inviato o salvato</p>
+            <button class="pulsante" type="submit" disabled>Invia al negozio</button>
+          </div>
+          <p class="modulo__esito" role="status" tabindex="-1" hidden><span data-icona="info"></span>Questa è una demo: la richiesta non è stata inviata.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="piede"></div>
+</body>
+</html>

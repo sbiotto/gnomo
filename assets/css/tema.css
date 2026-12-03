@@ -1,0 +1,98 @@
+/* ==========================================================================
+   El Gnomo — TEMA
+   Palette, caratteri e spaziature sono tutti qui: modificate questo file
+   per cambiare l'aspetto dell'intero sito.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Caratteri
+   Titoli: Grenze, un carattere da libro con un accenno di gotico (le grazie
+   a punta del Fraktur, ma lettere normali e leggibili). Il file è incluso nel
+   sito (assets/fonts/, licenza SIL Open Font License in OFL-Grenze.txt).
+   Per tornare al carattere di prima basta togliere "Grenze", dalla variabile
+   --font-titoli qui sotto.
+   Testi: Source Sans 3 se è installato sul computer, altrimenti caratteri
+   simili già presenti.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Grenze";
+  src: url("../fonts/Grenze.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Per includere anche Alegreya e Source Sans 3 nel sito: mettete i file
+   .woff2 in assets/fonts/ e togliete il commento al blocco qui sotto.
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/Alegreya-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Palette ------------------------------------------------------------- */
+  --panna: #F7F3E9;          /* fondo principale */
+  --panna-scuro: #EEE7D7;    /* fondi secondari, bordi morbidi */
+  --carta: #FFFDF8;          /* superfici chiare (modulo, finestre) */
+  --bosco: #294D3D;          /* colore distintivo */
+  --bosco-scuro: #1F3B2F;    /* footer, testo su chiaro */
+  --salvia: #DCE4D8;         /* fasce */
+  --salvia-scuro: #C5D1C0;
+  --rosso: #A64032;          /* piccoli accenti */
+  --rosso-scuro: #8A3328;
+  --carbone: #292D28;        /* testo */
+  --grigio: #5D625B;         /* testo secondario */
+  --linea: rgba(41, 45, 40, 0.16);
+  --legno: #E6D7BA;          /* casetta del cucù, cartellini */
+  --larice: #8A5A34;         /* legno scuro: intagli, cornici */
+  --larice-chiaro: #C9A47A;
+  --ocra: #E0A63A;           /* sole, piccoli bagliori */
+  --beige-sughero: #E2D2B2;  /* bacheca di sughero del blog */
+  --legno-cornice: #B98E5F;  /* cornice della bacheca */
+
+  /* Caratteri ----------------------------------------------------------- */
+  --font-titoli: "Grenze", "Alegreya", "Alegreya SemiBold", "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", "URW Palladio L", "P052", Georgia, serif;
+  --font-testo: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --peso-titoli: 600;
+
+  /* Dimensioni del testo (si adattano allo schermo) --------------------- */
+  --testo-s: 0.875rem;
+  --testo-m: 1.0625rem;
+  --testo-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --titolo-3: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --titolo-2: clamp(1.85rem, 1.5rem + 1.6vw, 2.75rem);
+  --titolo-1: clamp(2.35rem, 1.8rem + 2.8vw, 4.1rem);
+
+  /* Spaziature ---------------------------------------------------------- */
+  --spazio-1: 0.5rem;
+  --spazio-2: 1rem;
+  --spazio-3: 1.5rem;
+  --spazio-4: 2.5rem;
+  --spazio-5: 4rem;
+  --spazio-sezione: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --margine: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);  /* margine laterale pagina */
+  --larghezza: 76rem;                               /* larghezza massima contenuti */
+
+  /* Dettagli ------------------------------------------------------------ */
+  --raggio: 10px;
+  --raggio-grande: 18px;
+  --cucitura: 1.5px dashed;  /* bordi «cuciti» a mano */
+  --altezza-testata: 4.5rem;
+  --transizione: 180ms ease;
+}
